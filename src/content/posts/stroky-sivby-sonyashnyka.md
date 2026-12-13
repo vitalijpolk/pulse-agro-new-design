@@ -160,4 +160,4 @@ faq:
 
 Підбираєте гібрид соняшнику під ваш регіон і технологію? В каталозі [Пульс Агро](/product-category/seed/) — 14 гібридів соняшнику: класичні, Clearfield, Clearfield Plus і ExpressSun. Доставка по всій Україні.
 
-**Також читайте:** [Технологія вирощування соняшнику: від сівби до збирання врожаю](/tekhnolohiya-sonyashnyka/) · [Гібриди соняшнику 2026: як вибрати під регіон](/gibrydy-sonyashnyka/) · [Насіння соняшнику під Гранстар](/nasinnya-sonyashnyku-pid-granstar/) · [Скільки коштує насіння соняшнику на 1 га](/tsina-nasinnya-sonyashnyku-na-1-ga/)
+**Також читайте:** [Технологія вирощування соняшнику: від сівби до збирання врожаю](/tekhnolohiya-sonyashnyka/) · [Гібриди соняшнику 2026: як вибрати під регіон](/gibrydy-sonyashnyka/) · [Насіння соняшнику під Гранстар](/nasinnya-sonyashnyku-pid-granstar/) · [Скільки коштує насіння соняшнику на 1 га](/tsina-nasinnya-sonyashnyku-na-1-ga/) · [Гібриди соняшнику для Півдня і Степу](/gibrydy-sonyashnyku-dlya-pivdnya/) · [Коли сіяти кукурудзу](/koly-siyaty-kukurudzu/) · [Посівний календар 2027 по місяцях](/posivniy-kalendar/)

@@ -172,4 +172,4 @@ faq:
 
 Інші гібриди — у [каталозі насіння кукурудзи](/product-category/seed/corn/).
 
-**Також читайте:** [Гібриди кукурудзи 2027: огляд кращих для України](/gibrydy-kukurudzy-2027/) · [Норма висіву кукурудзи на 1 га](/norma-vysivu-kukurudzy/) · [Скільки коштує насіння кукурудзи на 1 га](/tsina-nasinnya-kukurudzy-na-1-ga/) · [Технологія вирощування кукурудзи](/tekhnolohiya-kukurudzy/)
+**Також читайте:** [Гібриди кукурудзи 2027: огляд кращих для України](/gibrydy-kukurudzy-2027/) · [Норма висіву кукурудзи на 1 га](/norma-vysivu-kukurudzy/) · [Скільки коштує насіння кукурудзи на 1 га](/tsina-nasinnya-kukurudzy-na-1-ga/) · [Технологія вирощування кукурудзи](/tekhnolohiya-kukurudzy/) · [Коли сіяти кукурудзу](/koly-siyaty-kukurudzu/) · [Гібриди кукурудзи для Півдня](/gibrydy-kukurudzy-dlya-pivdnya/) · [Як відрізнити підробку насіння](/yak-vidriznyty-pidrobku-nasinnya/)

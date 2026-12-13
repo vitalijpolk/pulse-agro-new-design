@@ -81,4 +81,10 @@ const technologies = defineCollection({
   schema: z.object({ id: z.string(), name: z.string() }),
 });
 
-export const collections = { products, posts, pages, manufacturers, technologies };
+// Унікальні огляди для карток товарів (файл = slug товару): показуються блоком «Огляд» на сторінці товару
+const productNotes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/product-notes' }),
+  schema: z.object({ heading: z.string() }),
+});
+
+export const collections = { products, posts, pages, manufacturers, technologies, productNotes };

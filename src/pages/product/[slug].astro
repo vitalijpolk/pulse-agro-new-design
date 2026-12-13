@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import OrderForm from '../../components/OrderForm.astro';
@@ -24,6 +24,9 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 const { product } = Astro.props;
 const allProducts = await getCollection('products');
+// Унікальний огляд товару (src/content/product-notes/<slug>.md), якщо є
+const note = await getEntry('productNotes', product.slug);
+const NoteContent = note ? (await render(note)).Content : null;
 
 const manufacturerEntry =
   product.manufacturer === 'unknown' ? undefined : await getEntry('manufacturers', product.manufacturer);
@@ -118,8 +121,28 @@ const imageSizes = await Promise.all(
 );
 
 const priceLabel = minPrice > 0 ? `${minPrice} грн` : 'за запитом';
-const seoTitle = `Купити ${product.title} — ціна ${priceLabel}`;
-const seoDescription = `Купити ${product.title} в Pulse Agro. Ціна ${priceLabel}${product.tagline ? '. ' + product.tagline : ''}. Доставка по Україні, консультація агронома.`.slice(0, 160);
+// SEO: назва гібрида/сорту на початку (так шукають: «півіха кукурудза», «аркона соняшник»)
+const cropGen: Record<string, string> = {
+  corn: 'кукурудзи', sunflower: 'соняшнику', soy: 'сої', wheat: 'озимої пшениці',
+  barley: 'ячменю', rapeseed: 'озимого ріпаку', pea: 'гороху',
+};
+const techLabel: Record<string, string> = {
+  expresssan: 'ExpressSun', 'clearfild-ievrolaitninh': 'Clearfield', 'clearfild-plus-ievrolaitninh-plius': 'Clearfield Plus',
+};
+const fao = product.title.match(/ФАО\s*\d+/)?.[0].replace(/\s+/, ' ');
+const seoName = [product.title.match(/«(.+?)»/)?.[1] ?? product.title.replace(/\s*\(ФАО.*$/, '').replace(/^(Гібрид\s+\S+|Соя|Горох)\s+/i, ''), fao].filter(Boolean).join(' ');
+const seoTech = product.technology ? techLabel[product.technology] : undefined;
+const perUnit = product.category === 'corn' || product.category === 'sunflower';
+const pricePart = minPrice > 0 ? `ціна ${product.priceTiers.length > 1 ? 'від ' : ''}${minPrice.toLocaleString('uk-UA')} грн` : 'ціна за запитом';
+const seoTitle = `${seoName} — насіння ${cropGen[product.category] ?? ''}${seoTech ? ' ' + seoTech : ''}, ${pricePart}`;
+const tagline = (product.tagline ?? '').replace(/\.+$/, '');
+// першу літеру робимо малою лише для кириличних слів («Ранньостиглий» → «ранньостиглий», але Clearfield лишається)
+const taglineText = tagline ? (/^[А-ЯІЇЄҐ][а-яіїєґ']/.test(tagline) ? tagline.charAt(0).toLowerCase() + tagline.slice(1) : tagline) : product.title;
+const seoDescription = [
+  `${seoName} — ${taglineText}.`,
+  minPrice > 0 ? `${product.priceTiers.length > 1 ? 'Насіння від' : 'Ціна'} ${minPrice.toLocaleString('uk-UA')} грн${perUnit ? ' за посівну одиницю' : ''}.` : '',
+  'Характеристики, густота посіву, доставка по Україні.',
+].filter(Boolean).join(' ').slice(0, 160);
 
 function parseScore(value: string): number | null {
   const m = value.trim().match(/^(\d{1,2})(?:\s*\/\s*10)?$/);
@@ -360,6 +383,13 @@ if (offers) productLd.offers = offers;
       </ul>
     </section>
 
+    {note && NoteContent && (
+      <section class="product-note">
+        <h2>{note.data.heading}</h2>
+        <NoteContent />
+      </section>
+    )}
+
     {productFaq.length > 0 && (
       <section class="product-faq">
         <script is:inline type="application/ld+json" set:html={JSON.stringify({
@@ -499,6 +529,14 @@ if (offers) productLd.offers = offers;
   .why-list strong { display: block; font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 3px; }
   .why-list span { font-size: 0.83rem; color: rgba(255,255,255,0.5); line-height: 1.55; }
 
+  .product-note { margin-top: 50px; max-width: 860px; line-height: 1.7; color: #3a3a3a; }
+  .product-note h2 { font-size: 1.4rem; margin-bottom: 10px; color: #1a1a1a; }
+  .product-note :global(h3) { font-size: 1.08rem; margin: 22px 0 6px; color: #1a1a1a; }
+  .product-note :global(a) { color: #bc5615; font-weight: 600; }
+  .product-note :global(table) { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin: 10px 0; }
+  .product-note :global(th), .product-note :global(td) { border: 1px solid #e5e0da; padding: 8px 10px; text-align: left; }
+  .product-note :global(th) { background: #f7f4ef; }
+  @media (max-width: 640px) { .product-note :global(table) { display: block; overflow-x: auto; } }
   .product-faq, .guide-posts { margin-top: 50px; max-width: 860px; }
   .product-faq h2, .guide-posts h2 { font-size: 1.4rem; margin-bottom: 10px; }
   .product-faq h3 { font-size: 1.05rem; margin: 18px 0 6px; }
