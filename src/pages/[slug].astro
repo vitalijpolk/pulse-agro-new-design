@@ -81,7 +81,7 @@ if (coverImage) {
       "datePublished": entry.data.publishDate.toISOString(),
       "dateModified": (entry.data.updatedDate ?? entry.data.publishDate).toISOString(),
       "url": `https://pulse-agro.com/${entry.data.slug}/`,
-      "author": { "@type": "Organization", "name": "Pulse Agro", "url": "https://pulse-agro.com" },
+      "author": { "@type": "Organization", "name": "Редакція Pulse Agro", "url": "https://pulse-agro.com/redaktsiya/" },
       "publisher": {
         "@type": "Organization",
         "name": "Pulse Agro",
@@ -122,6 +122,7 @@ if (coverImage) {
     <h1>{entry.data.title}</h1>
     {kind === 'post' && 'publishDate' in entry.data && (
       <p class="date">
+        <a class="byline" href="/redaktsiya/">Редакція Pulse Agro</a> ·
         {entry.data.publishDate.toLocaleDateString('uk-UA')}
         {entry.data.updatedDate && <> · Оновлено {entry.data.updatedDate.toLocaleDateString('uk-UA')}</>}
       </p>
@@ -193,6 +194,7 @@ if (coverImage) {
   .related-card:hover { background: #efe7da; }
   .cover { width: 100%; height: auto; border-radius: 12px; margin-bottom: 20px; }
   .date { color: #6b6b6b; font-size: 0.9rem; }
+  .byline { color: #bc5615; font-weight: 600; }
   .prose { line-height: 1.7; }
   .prose :global(a) { color: #bc5615; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
   .prose :global(a:hover) { color: #e8772e; }
