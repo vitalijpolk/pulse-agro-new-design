@@ -186,4 +186,4 @@ faq:
 
 В [каталозі насіння сої](/product-category/seed/soy/) «Пульс Агро» є насіння сої [Хайстар](/product/hajstar/) для вирощування в Лісостепу і Степу України. Доставка по всій Україні.
 
-**Також читайте:** [Сорти сої для України 2026: яку вибрати](/sorty-soyi-ukrayina/) · [Норма висіву соняшнику на 1 га](/norma-vysivu-sonyashnyka/) · [Норма висіву кукурудзи на 1 га](/norma-vysivu-kukurudzy/) · [Посівний календар на листопад 2026](/posivniy-kalendar-na-lystopad-2026/)
+**Також читайте:** [Сорти сої для України 2026: яку вибрати](/sorty-soyi-ukrayina/) · [Норма висіву соняшнику на 1 га](/norma-vysivu-sonyashnyka/) · [Норма висіву кукурудзи на 1 га](/norma-vysivu-kukurudzy/) · [Посівний календар на листопад 2026](/posivniy-kalendar-na-lystopad-2026/) · [Посівний календар на квітень](/posivniy-kalendar-na-kviten/)

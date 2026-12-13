@@ -183,4 +183,4 @@ faq:
 
 [Перейти до каталогу насіння кукурудзи →](/product-category/seed/corn/)
 
-**Також читайте:** [Гібриди кукурудзи 2027: огляд по ФАО і регіонах](/gibrydy-kukurudzy-2027/) · [Норма висіву кукурудзи на 1 га](/norma-vysivu-kukurudzy/) · [Гібрид кукурудзи ДН Хотин ФАО 280](/gibryd-kukurudzy-db-khotyn/) · [Технологія вирощування кукурудзи](/tekhnolohiya-kukurudzy/)
+**Також читайте:** [Гібриди кукурудзи 2027: огляд по ФАО і регіонах](/gibrydy-kukurudzy-2027/) · [Норма висіву кукурудзи на 1 га](/norma-vysivu-kukurudzy/) · [Гібрид кукурудзи ДН Хотин ФАО 280](/gibryd-kukurudzy-db-khotyn/) · [Технологія вирощування кукурудзи](/tekhnolohiya-kukurudzy/) · [Кукурудза на силос](/kukurudza-na-sylos/)

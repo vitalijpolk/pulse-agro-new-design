@@ -26,6 +26,8 @@ Pulse Agro підбирає гібриди під ґрунтові й кліма
 - [Норма висіву сої на 1 га](https://pulse-agro.com/norma-vysivu-soyi/)
 - [Норма висіву соняшнику на 1 га](https://pulse-agro.com/norma-vysivu-sonyashnyka/)
 - [Норма висіву кукурудзи на 1 га](https://pulse-agro.com/norma-vysivu-kukurudzy/)
+- [Норма висіву пшениці на 1 га в кг](https://pulse-agro.com/norma-vysivu-pshenytsi/)
+- [Кукурудза на силос: гібриди, густота, строки збирання](https://pulse-agro.com/kukurudza-na-sylos/)
 - [Строки сівби озимої пшениці](https://pulse-agro.com/stroky-sivby-ozymoi-pshenytsi-2026/)
 - [Строки сівби соняшнику](https://pulse-agro.com/stroky-sivby-sonyashnyka/)
 
@@ -60,6 +62,8 @@ Pulse Agro підбирає гібриди під ґрунтові й кліма
 Посівні календарі:
 - [Посівний календар 2027 по місяцях: строки сівби по зонах](https://pulse-agro.com/posivniy-kalendar/)
 - [Посівний календар на лютий 2027](https://pulse-agro.com/posivniy-kalendar-na-lyutyy/)
+- [Посівний календар на березень 2027](https://pulse-agro.com/posivniy-kalendar-na-berezen/)
+- [Посівний календар на квітень 2027](https://pulse-agro.com/posivniy-kalendar-na-kviten/)
 - [Посівний календар на вересень 2026](https://pulse-agro.com/posivniy-kalendar-na-veresen-2026/)
 - [Посівний календар на жовтень 2026](https://pulse-agro.com/posivniy-kalendar-na-zhovten-2026/)
 - [Посівний календар на листопад 2026](https://pulse-agro.com/posivniy-kalendar-na-lystopad-2026/)
