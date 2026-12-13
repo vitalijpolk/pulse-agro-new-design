@@ -44,7 +44,7 @@ if (image) {
         <span class="qty-value">1</span>
         <button type="button" class="qty-btn plus" aria-label="Збільшити кількість">+</button>
       </div>
-      <a class="cta" href={`/product/${slug}/?qty=1`}>
+      <a class="cta" href={`/product/${slug}/`}>
         Замовити <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
@@ -121,7 +121,7 @@ if (image) {
 
     function update() {
       if (valueEl) valueEl.textContent = String(qty);
-      if (cta && baseHref) cta.setAttribute('href', `${baseHref}?qty=${qty}`);
+      if (cta && baseHref) cta.setAttribute('href', qty > 1 ? `${baseHref}?qty=${qty}` : baseHref);
     }
 
     card.querySelector('.minus')?.addEventListener('click', (e) => {

@@ -2,7 +2,8 @@
 const slides = [
   {
     image: '/images/site/hero-wheat-field.webp',
-    title: 'Насіння для Вашого врожаю',
+    mobile: '/images/site/hero-wheat-field-800.webp',
+    title: 'Насіння кукурудзи, соняшнику та зернових',
     text: 'Широкий асортимент насіння агрокультур за доступними цінами. Почніть урожай з кращого насіння! Доставка по Україні.',
   },
   {
@@ -27,9 +28,14 @@ const slides = [
     {slides.map((s, i) => (
       <div
         class:list={['slide', { active: i === 0 }]}
-        data-bg={s.image}
-        style={i === 0 ? `background-image: url(${s.image})` : undefined}
+        data-bg={i === 0 ? undefined : s.image}
       >
+        {i === 0 && (
+          <picture>
+            <source media="(max-width: 800px)" srcset={s.mobile} type="image/webp" />
+            <img class="slide-img" src={s.image} alt="" width="1600" height="899" fetchpriority="high" decoding="async" />
+          </picture>
+        )}
         <div class="overlay"></div>
         <div class="wrap content">
           {i === 0 ? <h1 class="slide-title">{s.title}</h1> : <p class="slide-title">{s.title}</p>}
@@ -58,6 +64,7 @@ const slides = [
     opacity: 0; transition: opacity 0.6s ease; display: flex; align-items: center;
   }
   .slide.active { opacity: 1; }
+  .slide-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,18,10,0.72), rgba(20,18,10,0.3)); }
   .content { position: relative; z-index: 1; text-align: left; max-width: 560px; }
   .content h1, .content .slide-title { font-size: 2.2rem; margin: 0 0 16px; font-weight: 700; }
@@ -95,14 +102,14 @@ const slides = [
     let current = 0;
     let timer;
 
-    // The first slide's background is set inline for fast LCP; the rest are
+    // The first slide is a real <img> (preloaded, fetchpriority=high) for fast LCP; the rest are
     // only fetched after the page has settled, so they don't compete with it.
-    slides.forEach((s) => {
+    const loadRest = () => slides.forEach((s) => {
       const bg = s.getAttribute('data-bg');
-      if (bg && !s.classList.contains('active')) {
-        (s as HTMLElement).style.backgroundImage = `url(${bg})`;
-      }
+      if (bg) (s as HTMLElement).style.backgroundImage = `url(${bg})`;
     });
+    if (document.readyState === 'complete') loadRest();
+    else window.addEventListener('load', loadRest, { once: true });
 
     function show(index) {
       current = (index + slides.length) % slides.length;

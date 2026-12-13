@@ -57,7 +57,7 @@ export async function GET() {
   <channel>
     <title>Pulse Agro — насіння агрокультур</title>
     <link>https://pulse-agro.com</link>
-    <description>Насіння соняшнику, кукурудзи, пшениці, рапсу, ячменю, сої та гороху від Pulse Agro</description>
+    <description>Насіння соняшнику, кукурудзи, пшениці, ріпаку, ячменю, сої та гороху від Pulse Agro</description>
 ${items}
   </channel>
 </rss>`;

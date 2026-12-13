@@ -6,18 +6,23 @@ import HeroSlider from '../components/HeroSlider.astro';
 
 const allProducts = await getCollection('products');
 const featured = allProducts.slice(0, 8);
+const minCorn = Math.min(...allProducts.filter((p) => p.data.category === 'corn').flatMap((p) => p.data.priceTiers.map((t) => t.price)).filter((v) => v > 0));
 
 const seedCrops = [
   { slug: 'sunflower', label: 'Соняшник' },
   { slug: 'corn', label: 'Кукурудза' },
   { slug: 'wheat', label: 'Пшениця' },
-  { slug: 'rapeseed', label: 'Рапс' },
+  { slug: 'rapeseed', label: 'Ріпак' },
   { slug: 'barley', label: 'Ячмінь' },
   { slug: 'pea', label: 'Горох' },
   { slug: 'soy', label: 'Соя' },
 ];
 ---
-<BaseLayout title="Насіння для Вашого врожаю" description="Широкий асортимент насіння агрокультур за доступними цінами. Доставка по Україні.">
+<BaseLayout title="Купити насіння кукурудзи, соняшнику і пшениці" description={`Насіння гібридів кукурудзи від ${minCorn.toLocaleString('uk-UA')} грн і соняшнику, сорти озимої пшениці, ріпак, соя, горох, ячмінь. Опт і роздріб, підбір під регіон, доставка по Україні.`}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/images/site/hero-wheat-field-800.webp" type="image/webp" media="(max-width: 800px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/site/hero-wheat-field.webp" type="image/webp" media="(min-width: 801px)" fetchpriority="high" />
+  </Fragment>
   <HeroSlider />
 
   <section class="wrap categories-section">
@@ -67,18 +72,18 @@ const seedCrops = [
         <img class="media-tile van" src="/images/about/team-van.webp" alt="Автомобіль Pulse Agro в полі" loading="lazy" />
         <video
           class="media-tile"
-          src="/video/about-clip.mp4"
+          data-src="/video/about-clip.mp4"
+          preload="none"
           poster="/images/about/clip-poster.jpg"
-          autoplay
           loop
           muted
           playsinline
         ></video>
         <video
           class="media-tile"
-          src="/video/about-clip2.mp4"
+          data-src="/video/about-clip2.mp4"
+          preload="none"
           poster="/images/about/clip2-poster.jpg"
-          autoplay
           loop
           muted
           playsinline
@@ -99,6 +104,22 @@ const seedCrops = [
     <a class="calc-all" href="/kalkulyatory/">Усі калькулятори →</a>
   </section>
 </BaseLayout>
+
+<script>
+  // Videos load only when the block scrolls near the viewport — keeps them off the critical path.
+  const vids = document.querySelectorAll<HTMLVideoElement>('video[data-src]');
+  const start = (v: HTMLVideoElement) => {
+    v.src = v.dataset.src ?? '';
+    v.removeAttribute('data-src');
+    v.play().catch(() => {});
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { start(e.target as HTMLVideoElement); io.unobserve(e.target); } });
+    }, { rootMargin: '200px' });
+    vids.forEach((v) => io.observe(v));
+  } else vids.forEach(start);
+</script>
 
 <style>
   .about-section, .featured-section, .categories-section { padding: 50px 20px; }

@@ -9,8 +9,9 @@ interface Props {
   categoryGroup: 'seed' | 'zzr';
   category: string;
   title: string;
+  intro?: string;
 }
-const { categoryGroup, category, title } = Astro.props;
+const { categoryGroup, category, title, intro } = Astro.props;
 
 const allProducts = await getCollection('products');
 const products = allProducts.filter(
@@ -39,6 +40,7 @@ const cards = products.map((p) => ({
 ---
 <div class="category-listing">
   <h1>{title}</h1>
+  {intro && <p class="cat-intro">{intro}</p>}
 
   <div class:list={['layout', { 'with-sidebar': manufacturers.length > 1 || technologies.length > 1 }]}>
     {(manufacturers.length > 1 || technologies.length > 1) && (
@@ -100,6 +102,7 @@ const cards = products.map((p) => ({
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
+  .cat-intro { max-width: 860px; margin: 8px 0 0; color: #4a4a4a; line-height: 1.6; }
   .layout { display: block; margin-top: 20px; }
   .layout.with-sidebar { display: grid; grid-template-columns: 220px 1fr; gap: 30px; }
   .filters { border: 1px solid #e5e0da; border-radius: 10px; padding: 16px; align-self: start; }

@@ -1,3 +1,6 @@
+# Duplicate of the homepage
+/index.html                                  /                        301!
+
 # ZZR pages removed — redirect to seed catalog
 /product-category/zzr/                     /product-category/seed/  301
 /product-category/zzr/desiccants/          /product-category/seed/  301
