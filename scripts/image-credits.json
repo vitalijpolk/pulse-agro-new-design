@@ -648,5 +648,25 @@
     "landing": "https://www.rawpixel.com/image/3335075/free-photo-image-agriculture-cc0-conservation",
     "openverseId": "cc9aee96-5521-45cd-9d63-844c1e1dba59",
     "downloaded": "2026-12-13"
+  },
+  "tekhnolohiya-soyi/cover": {
+    "file": "/images/posts/tekhnolohiya-soyi/cover.jpg",
+    "title": "Grant Clark County Wisc soybeans",
+    "creator": "Jeff the quiet",
+    "source": "wikimedia",
+    "license": "cc0",
+    "landing": "https://commons.wikimedia.org/w/index.php?curid=103071870",
+    "openverseId": "f91a2bbe-6665-41a4-8a19-4ce7b0fac346",
+    "downloaded": "2026-12-19"
+  },
+  "posivniy-kalendar-na-traven/cover": {
+    "file": "/images/posts/posivniy-kalendar-na-traven/cover.jpg",
+    "title": "Corn sprouts raised beds",
+    "creator": "U.S. Department of Agriculture",
+    "source": "rawpixel",
+    "license": "cc0",
+    "landing": "https://www.rawpixel.com/image/8732146/photo-image-public-domain-nature-soil",
+    "openverseId": "9137682c-88dc-49d4-a86c-4e818c15053c",
+    "downloaded": "2026-12-19"
   }
 }
