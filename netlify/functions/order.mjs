@@ -27,7 +27,17 @@ const isWorkingHours = () => {
   return !['Sat', 'Sun'].includes(day) && hour >= 9 && hour < 18;
 };
 
-export default async (req) => {
+// Заявки з Росії та Білорусі не приймаємо: номери +7 / 8-9xx, +375, у тому числі в коментарі,
+// і запити з IP цих країн (геодані Netlify). Таким відповідаємо «успіхом», щоб не шукали обхід.
+const BLOCKED_COUNTRIES = ['RU', 'BY'];
+const isBlockedPhone = (raw) => {
+  const d = String(raw).replace(/\D/g, '');
+  return /^7\d{10}$/.test(d) || /^89\d{9}$/.test(d) || /^375\d{9}$/.test(d);
+};
+const hasBlockedPhoneInText = (text) =>
+  (String(text).match(/\+?\d[\d\s()\-]{8,}\d/g) || []).some(isBlockedPhone);
+
+export default async (req, context) => {
   if (req.method !== 'POST') return json(405, { ok: false, message: 'Method not allowed' });
 
   let data;
@@ -59,6 +69,12 @@ export default async (req) => {
   }
   if (phone.replace(/\D/g, '').length < 9) {
     return json(400, { ok: false, message: 'Перевірте номер телефону' });
+  }
+
+  const country = context?.geo?.country?.code;
+  if (BLOCKED_COUNTRIES.includes(country) || isBlockedPhone(phone) || hasBlockedPhoneInText(`${name} ${comment}`)) {
+    console.log('order: blocked', country, '…' + phone.replace(/\D/g, '').slice(-4));
+    return json(200, { ok: true, message: 'Дякуємо! Ми зв\'яжемося з вами найближчим часом.' });
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
