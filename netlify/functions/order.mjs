@@ -32,7 +32,8 @@ const isWorkingHours = () => {
 const BLOCKED_COUNTRIES = ['RU', 'BY'];
 const isBlockedPhone = (raw) => {
   const d = String(raw).replace(/\D/g, '');
-  return /^7\d{10}$/.test(d) || /^89\d{9}$/.test(d) || /^375\d{9}$/.test(d);
+  // +7 — Росія і Казахстан; казахстанські номери починаються на +7 7xx/+7 6xx — їх не чіпаємо
+  return /^7[^67]\d{9}$/.test(d) || /^89\d{9}$/.test(d) || /^375\d{9}$/.test(d);
 };
 const hasBlockedPhoneInText = (text) =>
   (String(text).match(/\+?\d[\d\s()\-]{8,}\d/g) || []).some(isBlockedPhone);
