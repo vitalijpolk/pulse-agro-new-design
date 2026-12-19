@@ -182,4 +182,4 @@ faq:
 
 [Перейти до каталогу насіння кукурудзи →](/product-category/seed/corn/)
 
-**Також читайте:** [Норма висіву кукурудзи на 1 га](/norma-vysivu-kukurudzy/) · [Технологія вирощування кукурудзи](/tekhnolohiya-kukurudzy/) · [Гібриди кукурудзи 2027](/gibrydy-kukurudzy-2027/) · [Коли сіяти соняшник](/stroky-sivby-sonyashnyka/) · [Кукурудза на силос](/kukurudza-na-sylos/) · [Посівний календар на квітень](/posivniy-kalendar-na-kviten/)
+**Також читайте:** [Посівний календар на травень](/posivniy-kalendar-na-traven/) · [Норма висіву кукурудзи на 1 га](/norma-vysivu-kukurudzy/) · [Технологія вирощування кукурудзи](/tekhnolohiya-kukurudzy/) · [Гібриди кукурудзи 2027](/gibrydy-kukurudzy-2027/) · [Коли сіяти соняшник](/stroky-sivby-sonyashnyka/) · [Кукурудза на силос](/kukurudza-na-sylos/) · [Посівний календар на квітень](/posivniy-kalendar-na-kviten/)
