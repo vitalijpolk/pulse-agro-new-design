@@ -1,8 +1,9 @@
 ﻿---
-title: "Коли сіяти соняшник: строки по регіонах і температура ґрунту"
+title: "Коли сіяти соняшник у 2027 році: дати по областях і температура ґрунту"
 slug: "stroky-sivby-sonyashnyka"
-publishDate: 2026-04-18
-excerpt: "Коли сіяти соняшник: при прогріванні ґрунту до +10°C на глибині 6–8 см — 15–30 квітня на Півдні, 20 квітня – 5 травня в Центрі. Строки по регіонах, глибина."
+publishDate: 2026-04-18
+updatedDate: 2026-12-19
+excerpt: "Соняшник сіють при +10°C у ґрунті на глибині 6–8 см: Південь — 15–30 квітня, Центр — 25 квітня – 10 травня, Полісся — 5–15 травня. Таблиця по областях."
 coverImage: "/images/posts/stroky-sivby-sonyashnyka/donna-mcl-hcuwzzwhc9g-unsplash.webp"
 tags: []
 faq:
@@ -160,4 +161,4 @@ faq:
 
 Підбираєте гібрид соняшнику під ваш регіон і технологію? В каталозі [Пульс Агро](/product-category/seed/) — 14 гібридів соняшнику: класичні, Clearfield, Clearfield Plus і ExpressSun. Доставка по всій Україні.
 
-**Також читайте:** [Технологія вирощування соняшнику: від сівби до збирання врожаю](/tekhnolohiya-sonyashnyka/) · [Гібриди соняшнику 2026: як вибрати під регіон](/gibrydy-sonyashnyka/) · [Насіння соняшнику під Гранстар](/nasinnya-sonyashnyku-pid-granstar/) · [Скільки коштує насіння соняшнику на 1 га](/tsina-nasinnya-sonyashnyku-na-1-ga/) · [Гібриди соняшнику для Півдня і Степу](/gibrydy-sonyashnyku-dlya-pivdnya/) · [Коли сіяти кукурудзу](/koly-siyaty-kukurudzu/) · [Посівний календар 2027 по місяцях](/posivniy-kalendar/) · [Посівний календар на квітень](/posivniy-kalendar-na-kviten/)
+**Також читайте:** [Технологія вирощування соняшнику: від сівби до збирання врожаю](/tekhnolohiya-sonyashnyka/) · [Гібриди соняшнику 2027: як вибрати під регіон](/gibrydy-sonyashnyka/) · [Насіння соняшнику під Гранстар](/nasinnya-sonyashnyku-pid-granstar/) · [Скільки коштує насіння соняшнику на 1 га](/tsina-nasinnya-sonyashnyku-na-1-ga/) · [Гібриди соняшнику для Півдня і Степу](/gibrydy-sonyashnyku-dlya-pivdnya/) · [Коли сіяти кукурудзу](/koly-siyaty-kukurudzu/) · [Посівний календар 2027 по місяцях](/posivniy-kalendar/) · [Посівний календар на квітень](/posivniy-kalendar-na-kviten/)
